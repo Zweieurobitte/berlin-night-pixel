@@ -57,6 +57,13 @@ const CSS = `
 .pa{animation:la 0.8s steps(1) infinite}
 .pb{animation:lb 0.8s steps(1) infinite}
 .breathe{animation:lean 6s ease-in-out infinite}
+.peek{animation:peek 7s ease-in-out infinite}
+.peek2{animation-delay:3s}
+@keyframes peek{0%,40%,100%{transform:translateX(0px)}50%,80%{transform:translateX(1px)}}
+.wsip{animation:wsip 6s ease-in-out infinite}
+@keyframes wsip{0%,75%,100%{transform:translateY(0px)}82%,92%{transform:translateY(-2px)}}
+.party{animation:party 4s ease-in-out infinite}
+@keyframes party{0%,100%{fill:#ff3fa4}33%{fill:#b45cff}66%{fill:#2ef2ff}}
 .smoke{animation:smoke 6s ease-out infinite}
 .s2{animation-delay:2s}
 .s3{animation-delay:4s}
@@ -322,7 +329,6 @@ function lamp(x: number): string {
 function street(): string {
   let out = ''
   out += r(0, 300, W, 18, '#1a1f36') // pavement
-  for (let x = 8; x < W; x += 32) out += r(x, 300, 1, 18, '#161a2e')
   out += r(0, 318, W, 2, '#2c3252') // curb
   out += r(0, 320, W, 40, '#0f1326') // road
   for (let x = 4; x < W; x += 40) out += r(x, 340, 20, 2, '#363b58')
@@ -361,6 +367,43 @@ function neonSigns(): string {
   out += neonStrip(0, 254, 120, '#2ef2ff', '')
   out += neonStrip(210, 254, 110, '#ff3fa4', 'n2')
   out += neonStrip(470, 254, 170, '#b45cff', 'n3')
+  return out
+}
+
+// People in the windows. These six windows are drawn tall, like old Altbau windows,
+// so a person fits: 7 by 10, over the grid window whose top left is x, y.
+function windowPeople(): string {
+  const skin = '#e3b38a'
+  const room = (x: number, y: number, fill: string, extra = '') =>
+    r(x - 1, y - 2, 7, 10, fill, extra) + r(x - 2, y + 8, 9, 1, '#3a4270')
+  const person = (x: number, y: number, hair: string, shirt: string) =>
+    r(x + 1, y - 1, 3, 1, hair) + r(x + 1, y, 3, 3, skin) + r(x, y + 3, 5, 5, shirt)
+  let out = ''
+
+  // looking out, arms folded on the sill
+  const looker = (x: number, y: number, hair: string, shirt: string, cls: string) =>
+    room(x, y, '#ffc46b') + `<g class="peek ${cls}">${person(x, y, hair, shirt)}</g>` + r(x - 1, y + 7, 7, 1, skin)
+  out += looker(198, 192, '#3a2416', '#3d5a80', '') + looker(352, 220, '#c9a066', '#9b2335', 'peek2')
+
+  // drinking a beer
+  out += room(330, 206, '#ff9f43') + person(330, 206, '#111111', '#2f5a4a') +
+    `<g class="wsip">${r(335, 205, 1, 4, '#3b7a3b')}${r(335, 204, 1, 1, '#d8d0b0')}${r(335, 209, 1, 1, skin)}</g>`
+
+  // smoking, the smoke drifting out of the window
+  out += room(396, 192, '#ffd98a') + person(396, 192, '#5a2a1a', '#6a4c93') +
+    r(401, 195, 1, 1, skin) + r(401, 194, 1, 1, '#ff6a2b', ' class="ember"') +
+    puff(401, 190, '') + puff(401, 190, 's2') + puff(401, 190, 's3')
+
+  // on the phone, its screen glowing by the ear
+  out += room(418, 234, '#ffc46b') + person(418, 234, '#2b1d14', '#e76f51') +
+    r(422, 234, 1, 3, '#7fe8ff') + `<circle cx="422.5" cy="235.5" r="2.5" fill="#7fe8ff" opacity="0.3"/>`
+
+  // dancing under party lights: a dark shape, two poses taking turns
+  const S = '#24161c'
+  out += r(207, 203, 9, 11, '#ff3fa4', ' class="party"') + r(206, 214, 11, 1, '#3a4270') +
+    `<g class="sway">${r(210, 206, 3, 3, S)}${r(210, 209, 3, 3, S)}${r(210, 212, 1, 2, S)}${r(212, 212, 1, 2, S)}` +
+    `<g class="la" opacity="1">${r(209, 209, 1, 1, S)}${r(208, 205, 1, 4, S)}${r(213, 209, 1, 1, S)}${r(214, 205, 1, 4, S)}</g>` +
+    `<g class="lb" opacity="0">${r(208, 209, 2, 1, S)}${r(207, 210, 1, 1, S)}${r(213, 209, 1, 1, S)}${r(214, 205, 1, 4, S)}</g></g>`
   return out
 }
 
@@ -551,6 +594,7 @@ export const SCENE =
   farSkyline() +
   fernsehturm() +
   altbau() +
+  windowPeople() +
   neonSigns() +
   train() +
   viaduct() +
