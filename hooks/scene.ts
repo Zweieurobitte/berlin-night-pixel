@@ -162,6 +162,11 @@ function fernsehturm(): string {
   return out
 }
 
+// Two blocks in the middle of the skyline that had too many dark windows.
+const extra = seeded(2024)
+const isBusy = (x: number, y: number) =>
+  (x >= 250 && x <= 300 && y >= 168 && y <= 240) || (x >= 343 && x <= 382 && y >= 196 && y <= 248)
+
 function altbau(): string {
   const walls = ['#1a2148', '#1d2552', '#181e44', '#20285a']
   const lit = ['#ffc46b', '#ff9f43', '#ffd98a']
@@ -191,6 +196,9 @@ function altbau(): string {
             n++
             const cls = n % 3 === 0 ? ` class="${flick[n % 4]}"` : ''
             out += r(wx, wy, 5, 7, pick(lit), cls)
+          } else if (isBusy(wx, wy) && extra() < 0.55) {
+            // more people home in these two blocks; a separate random keeps the rest of the city as it was
+            out += r(wx, wy, 5, 7, lit[Math.floor(extra() * lit.length)] as string)
           }
         }
       }
