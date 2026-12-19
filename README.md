@@ -2,6 +2,8 @@
 
 A theme for the Claude desktop app: a 16-bit pixel-art Berlin night behind your chat.
 
+![The Berlin Night Pixel scene: the Fernsehturm, lit Altbau blocks with neon signs, a yellow U-Bahn on the viaduct, shops in the arches and street life below](screenshot.png)
+
 - The Fernsehturm with its blinking red light, Altbau blocks with warm windows switching on and off, neon signs, a crescent moon and twinkling stars
 - A yellow U-Bahn crossing the viaduct every few seconds
 - Shops in the arches: Späti, Döner, Café, Çay Evi, Seoul, Imbiss, Phở 88, 2nd Hand and Vintage
