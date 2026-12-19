@@ -1,0 +1,5 @@
+{
+  "name": "berlin-night-pixel",
+  "owner": { "name": "Zweieurobitte" },
+  "plugins": [{ "name": "berlin-night-pixel", "source": "./" }]
+}
